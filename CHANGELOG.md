@@ -10,6 +10,7 @@ Ce projet respecte le [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- `payment_intents` : la réponse porte `latest_transaction` (dernière transaction, à passer à `refunds.create`).
 - Connect — comptes gérés (`managed: true`) : `connect.accounts.create(..., managed=True)`,
   `connect.accounts.kyc_attestation(id, level, reference, attested_at)`, `connect.accounts.suspend(id, reason="")`,
   `connect.accounts.resume(id)`, `connect.accounts.stats(id, since=None, until=None)`.
