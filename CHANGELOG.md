@@ -10,6 +10,7 @@ Ce projet respecte le [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- `transactions` : la réponse porte `commission`, `commission_rate` et `net_amount` (`amount − fee − commission`). La commission est prélevée dès l'encaissement ; `fee` porte le frais de retrait (1 %) d'un payout.
 - `payment_intents` : la réponse porte `latest_transaction` (dernière transaction, à passer à `refunds.create`).
 - Connect — comptes gérés (`managed: true`) : `connect.accounts.create(..., managed=True)`,
   `connect.accounts.kyc_attestation(id, level, reference, attested_at)`, `connect.accounts.suspend(id, reason="")`,
