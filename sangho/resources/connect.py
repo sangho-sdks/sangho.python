@@ -222,7 +222,7 @@ class ConnectStats(BaseResource):
 class ConnectPayments(BaseResource):
     """``client.connect.payments`` — instructions sur un paiement avec répartition (``cpay_…``).
 
-    Evangzat (la plateforme) DÉCIDE, Sangho EXÉCUTE : libérer, rembourser, geler. Création : ``checkout_sessions.create(…, connect={…})``.
+    La plateforme DÉCIDE, Sangho EXÉCUTE : libérer, rembourser, geler. Création : ``checkout_sessions.create(…, connect={…})``.
     Montants renvoyés en chaînes décimales.
     """
 
@@ -265,7 +265,12 @@ class ConnectPayments(BaseResource):
         self, id: str, scope: str, amount=None, reason: str = "", *, idempotency_key: str
     ) -> dict:
         """Rembourse le client. ``scope`` : ``product`` (livraison conservée), ``full`` (produit + livraison, reprise des frais déjà versés),
-        ``amount`` (montant libre, ``amount`` requis)."""
+        ``amount`` (montant libre, ``amount`` requis).
+
+        En production, l'appel OUVRE le remboursement : l'issue arrive par événement, ``refund.succeeded`` ou ``refund.failed``.
+        Après un échec, relancer avec une NOUVELLE clé d'idempotence. Tant qu'un remboursement est ouvert : 409
+        ``refund_in_progress``, à réessayer plus tard avec la même clé.
+        """
         self._client.assert_secret_key("connect.payments.refund")
         key = _require_key("connect.payments.refund", idempotency_key)
         if scope not in ("product", "full", "amount"):

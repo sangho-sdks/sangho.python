@@ -10,6 +10,8 @@ Ce projet respecte le [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Connect, commission de Sangho (3 % du total payé) : la réponse d'un paiement porte `sangho_fee`, `sangho_fee_rate`, `sangho_fee_payer`, `sangho_fee_charged`, et les statistiques `sangho_fees`. Aucun changement de code.
+- Connect, remboursements en production : l'issue arrive par `refund.succeeded` ou `refund.failed` ; documentation de `refund` complétée (nouvelle clé après un échec, 409 `refund_in_progress`).
 - `transactions` : la réponse porte `commission`, `commission_rate` et `net_amount` (`amount − fee − commission`). La commission est prélevée dès l'encaissement ; `fee` porte le frais de retrait (1 %) d'un payout.
 - `payment_intents` : la réponse porte `latest_transaction` (dernière transaction, à passer à `refunds.create`).
 - Connect — comptes gérés (`managed: true`) : `connect.accounts.create(..., managed=True)`,
